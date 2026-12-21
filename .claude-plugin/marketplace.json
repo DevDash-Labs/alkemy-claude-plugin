@@ -1,0 +1,18 @@
+{
+  "name": "alkemy",
+  "owner": {
+    "name": "DevDash Labs",
+    "url": "https://alkemyos.com"
+  },
+  "metadata": {
+    "description": "The alkemy plugin for Claude: Key Accounts, your network, GridIQ research and outreach."
+  },
+  "plugins": [
+    {
+      "name": "alkemy",
+      "source": "./alkemy",
+      "description": "Brief accounts, save calls, find warm intros and run researched outreach from Claude, with alkemy as the system of record.",
+      "category": "sales"
+    }
+  ]
+}

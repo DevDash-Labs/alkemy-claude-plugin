@@ -1,0 +1,21 @@
+{
+  "name": "alkemy",
+  "displayName": "alkemy",
+  "version": "0.1.0",
+  "description": "Your Key Accounts, network, GridIQ grids and outreach from alkemy, in Claude. Read briefs, calls and grids, save calls, and send LinkedIn messages and emails that you approve first.",
+  "author": {
+    "name": "DevDash Labs",
+    "url": "https://alkemyos.com"
+  },
+  "homepage": "https://alkemyos.com",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "accounts",
+    "crm",
+    "outreach",
+    "linkedin",
+    "research"
+  ],
+  "privacyPolicyUrl": "https://alkemyos.com/docs/privacy-policy",
+  "termsOfServiceUrl": "https://alkemyos.com/docs/terms"
+}
