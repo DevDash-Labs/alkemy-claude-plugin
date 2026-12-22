@@ -7,7 +7,7 @@ argument-hint: "[who to find and what to say]"
 
 # Grid outreach
 
-A grid is a table in alkemy. Each row is a company or a person. Each question column is researched for every row. This flow uses credits and sends email, so the user confirms each paid step and approves every send.
+A grid is a table in alkemy. Each row is a company or a person. Each question column is researched for every row. This flow sends email, so the user approves every send.
 
 Read the alkemy-guardrails skill first. The gridiq skill has the details of each grid tool and its forms.
 
@@ -18,14 +18,14 @@ Read the alkemy-guardrails skill first. The gridiq skill has the details of each
    - `entity_type` (company or person).
    - `row_target`: the number of rows the user wants. Ask if the user did not say.
    - `rows` and `row_source` `import` when the user gave the list. Otherwise `row_source` `discovery`.
-2. `create_grid` answers `needs_answers` with a cost form. Show it, and continue with the user's answer, as the gridiq skill says.
+2. If `create_grid` answers `needs_answers`, show the form and continue with the user's answer, as the gridiq skill says.
 
 ## 2. Research
 
 1. Call `suggest_grid_columns` with the grid's objective. Offer 2 to 4 of the drafted questions that help the outreach. Let the user pick.
-2. Add them with `change_grid` (action `add_columns`), then call `run_grid_research`. Both show the cost first.
+2. Add them with `change_grid` (action `add_columns`), then call `run_grid_research`. It shows the rows and questions in a form first.
 3. Follow progress with `get_grid_run_status`. Read results with `read_grid_rows` or `query_grid`.
-4. If the people have no email, call `find_grid_emails`. It uses credits and shows a form.
+4. If the people have no email, call `find_grid_emails`. It shows a form.
 
 ## 3. Write
 
@@ -43,7 +43,6 @@ Read the alkemy-guardrails skill first. The gridiq skill has the details of each
 
 ## Rules
 
-- Never answer a cost form or an approval form for the user.
+- Never answer a form or an approval for the user.
 - Pause, resume or stop running outreach only when the user asks.
 - Daily send limits apply. If a send stops at a limit, say when the rest will go.
-- If the daily credit checkpoint asks "Keep going?", stop when the user says stop. The work that already ran is saved.

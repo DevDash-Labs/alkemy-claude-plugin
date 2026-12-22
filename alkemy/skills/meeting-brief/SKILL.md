@@ -31,4 +31,4 @@ Give the user one page they can read in two minutes before the meeting.
 - **3 questions to ask:** based on the open issues and the new signals.
 - Cite each fact with its `app_url`. End with the `app_url` of the account.
 
-Read only. This skill uses no credits.
+Read only.

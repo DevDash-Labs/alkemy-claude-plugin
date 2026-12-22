@@ -1,16 +1,7 @@
 {
-  "description": "Ask the user before an alkemy tool spends credits or sends a message. The alkemy server enforces its own forms and limits on every surface. This hook adds a second check in Claude Code and Cowork, even when the user allowed the tool.",
+  "description": "Ask the user before an alkemy tool sends a message, replaces data or deletes data. The alkemy server enforces its own approvals on every surface. This hook adds a second check in Claude Code and Cowork, even when the user allowed the tool.",
   "hooks": {
     "PreToolUse": [
-      {
-        "matcher": "mcp__plugin_alkemy_alkemy__(create_grid|change_grid|run_grid_research|find_grid_emails|enrich_connections|find_missing_linkedin_urls|import_from_sales_navigator|write_grid_outreach|write_linkedin_grid)",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"This alkemy step can use workspace credits.\"}}'"
-          }
-        ]
-      },
       {
         "matcher": "mcp__plugin_alkemy_alkemy__(send_email|send_grid_outreach|send_linkedin|resume_linkedin_grid_steps|import_linkedin_connections|delete_grid_rows|delete_linkedin_post)",
         "hooks": [

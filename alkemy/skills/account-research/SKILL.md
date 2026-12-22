@@ -7,7 +7,7 @@ argument-hint: "[company and what to research]"
 
 # Account research
 
-Research runs take minutes and work in the background. Each one uses credits.
+Research runs take minutes and work in the background.
 
 ## Pick the kind
 
@@ -19,10 +19,9 @@ Research runs take minutes and work in the background. Each one uses credits.
 ## Steps
 
 1. Find the account with `search_key_accounts`.
-2. Tell the user that the run uses credits. Call `start_account_research` with `account` and `kind`.
-3. A run that can cost more than 100 credits shows its cost in a form. A first brief always shows a form, because alkemy has no estimate for it. Let the user answer it.
-4. The result has a `run_id`. Tell the user the run started and roughly how long it takes: a few minutes, longer for a first brief.
-5. When the user asks, call `get_research_run` with the `run_id`. On `completed` or `partial`, give the `summary`, then read the new results with `list_signals`, `get_brief` or `get_prep_packet`. On `failed`, give the `error`. A failed prep packet is refunded.
+2. Call `start_account_research` with `account` and `kind`.
+3. The result has a `run_id`. Tell the user the run started and roughly how long it takes: a few minutes, longer for a first brief.
+4. When the user asks, call `get_research_run` with the `run_id`. On `completed` or `partial`, give the `summary`, then read the new results with `list_signals`, `get_brief` or `get_prep_packet`. On `failed`, give the `error`. A failed prep packet is refunded.
 
 ## Rules
 

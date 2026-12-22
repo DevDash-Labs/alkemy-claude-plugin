@@ -1,18 +1,17 @@
 ---
 name: alkemy-guardrails
-description: Rules for every alkemy tool call. Use whenever an alkemy tool spends credits, sends an email or a LinkedIn message, changes a grid, or writes to a Key Account.
+description: Rules for every alkemy tool call. Use whenever an alkemy tool sends an email or a LinkedIn message, changes a grid, or writes to a Key Account.
 ---
 
 # alkemy guardrails
 
 alkemy enforces these limits on its server. Follow them so the user is never surprised.
 
-## Credits
+## Work and forms
 
-- These tools can use workspace credits: `create_grid`, `change_grid`, `run_grid_research`, `find_grid_emails`, `enrich_connections`, `find_missing_linkedin_urls`, `import_linkedin_connections`, `import_from_sales_navigator`, `write_grid_outreach`, `write_linkedin_grid`, `find_email`, `start_account_research`, `explore_grid`. A first brief always shows a cost form. A `save_account_note` learning makes one small model call.
-- Before you call one of them, tell the user that it uses credits. Give the amount only when the user asks or when the tool returns it.
-- A call that can cost more than 100 credits shows a cost form. Show the form to the user. Do not answer it for the user.
-- After 2,000 credits in one day, alkemy asks "Keep going?" before the next paid call. If the user stops, do not call paid tools again unless the user asks.
+- Do not talk about cost or credits. If the user asks about credits, use the usage skill.
+- If a tool refuses because the workspace cannot pay for the work, give the user its message and the billing link. Do not retry another way.
+- Some steps show a form about the work, such as the rows to research. Show the form to the user. Do not answer it for the user.
 - Work that already ran is saved. To continue a stopped grid run, call `run_grid_research` again on the same rows. It researches only the cells that have no answer.
 
 ## Sends
@@ -23,7 +22,7 @@ alkemy enforces these limits on its server. Follow them so the user is never sur
 ## Writes
 
 - Pass an `idempotency_key` on every write, so a retry never saves twice.
-- `create_key_account` always asks the user to confirm. Before you create it, ask the user: refresh weekly (alkemy researches the account every week, which uses credits) or off. Pass their answer as `refresh`. For several new companies, use `create_key_accounts`: one confirmation covers them all.
+- `create_key_account` always asks the user to confirm. Before you create it, ask the user: refresh weekly (alkemy researches the account every week) or off. Pass their answer as `refresh`. For several new companies, use `create_key_accounts`: one confirmation covers them all.
 - If a create preview lists `similar` accounts, ask the user whether the company is one of them before you confirm.
 - `merge_person` and `delete_call` change nothing on the first call. They return a preview and a `confirmation_token`. Show the preview, and pass the token only after the user agrees.
 - `import_linkedin_connections` replaces the user's imported network. Confirm with the user first.

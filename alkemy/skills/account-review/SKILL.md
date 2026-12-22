@@ -24,4 +24,4 @@ Show the user what changed and what needs action, across all their accounts.
 - **Quiet accounts:** accounts with no signal in the window.
 - For each "act on" item, suggest one next step, such as a warm intro (the warm-intro skill) or a note to the contact.
 
-Read only. This skill uses no credits.
+Read only.

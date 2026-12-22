@@ -25,9 +25,9 @@ In Claude Code:
 
 Install the plugin, then connect alkemy under Connectors. You sign in to alkemy and choose what Claude may do: read, write and send are separate permissions.
 
-## Credits
+## Usage and billing
 
-Reading your accounts, network and grids uses no credits. Finding rows, research, enrichment and email lookups use workspace credits. A step that can cost more than 100 credits shows its cost and waits for your yes. After 2,000 credits in one day, alkemy asks whether to keep going, and work that already ran is saved. In Claude Code, the plugin also asks before each paid or send step.
+Ask "how many credits do I have left?" or run `/alkemy:usage` to see your balance and what you spent. If your workspace cannot pay for a step, alkemy says so before the step starts, with a link to billing. Plans and prices: https://alkemyos.com/pricing
 
 ## Safety
 

@@ -26,4 +26,3 @@ The user is often on the move and speaking. Keep every reply short enough to hea
 
 - One short confirmation before you write. Never a long list.
 - Never guess a date. Ask "Which Friday?" only when it is not clear.
-- This skill uses no credits.
