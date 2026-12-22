@@ -17,7 +17,9 @@ alkemy enforces these limits on its server. Follow them so the user is never sur
 ## Sends
 
 - alkemy never sends an email or a LinkedIn message until the user approves its exact text. The outreach skill has the two steps: prepare, then send with the `plan_id`.
-- Show the full text of each message in chat before the approval form.
+- Show the full text of each message in chat before the approval form: print the prepare result's `show_user` text.
+- When the user asks to email or message someone through alkemy, use alkemy's tools. Do not use another mail or chat connector for it.
+- Use one workspace at a time. `switch_organization` can make the connection read-only: when it answers `needs_confirmation`, ask the user before you call it again with `drop_writes`.
 
 ## Writes
 

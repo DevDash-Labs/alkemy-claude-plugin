@@ -21,6 +21,18 @@ In Claude Code:
 /plugin install alkemy --marketplace DevDash-Labs/alkemy-claude-plugin
 ```
 
+## Use the skills with Codex, Cursor or VS Code
+
+The skills in `skills/` use the open Agent Skills format (`SKILL.md`). Other tools do not read this plugin, so copy the `skills/` folders into the folder each tool reads, and add the alkemy connector (`https://api.alkemyos.com/api/mcp`) in that tool.
+
+| Tool | Project folder | Personal folder |
+|---|---|---|
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` or `.cursor/skills/` | `~/.agents/skills/` |
+| VS Code (GitHub Copilot) | `.github/skills/` or `.agents/skills/` | `~/.copilot/skills/` |
+
+Sources: [Codex](https://developers.openai.com/codex/skills), [Cursor](https://cursor.com/docs/skills), [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills). These tools do not run the plugin's hooks.
+
 ## Connect
 
 Install the plugin, then connect alkemy under Connectors. You sign in to alkemy and choose what Claude may do: read, write and send are separate permissions.

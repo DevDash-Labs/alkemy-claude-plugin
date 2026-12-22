@@ -37,7 +37,7 @@ Read the alkemy-guardrails skill first. The gridiq skill has the details of each
 ## 4. Send
 
 1. Call `prepare_grid_outreach_send` with action `approve` (or `schedule` or `send_now`).
-2. Show the full emails in chat. The user approves the exact text in the form.
+2. Print the prepare result's `show_user` text in chat as written. The user approves the exact text in the form. Call the send tool only after that, never at the same time as prepare.
 3. Call `send_grid_outreach` with the `plan_id`.
 4. Later, call `get_grid_outreach` with action `status` or `read` for replies. Use `manage_grid_outreach` to `pause`, `resume`, `stop` or `sync`.
 

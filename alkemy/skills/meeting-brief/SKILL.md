@@ -17,7 +17,7 @@ Give the user one page they can read in two minutes before the meeting.
 4. Read what changed. Call `list_signals` for the account, newest first, for the last 30 days.
 5. Read who is in the room. Call `list_people` for the account. If the user named attendees, call `list_people` with each name as `query`.
 6. Find warm intros. Call `search_network` with `company` set to the account name.
-7. Read prep packets. Call `list_prep_packets`. If one is for this meeting, call `get_prep_packet`.
+7. Read prep packets. Call `list_prep_packets`. If one is for this meeting, call `get_prep_packet`. If none is, offer to build one: the account-research skill starts it with `kind` `prep_packet`.
 8. Read the last call. Call `list_calls` with `limit` 1. If there is one, call `get_call`.
 
 ## Output
