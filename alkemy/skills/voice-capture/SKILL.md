@@ -20,7 +20,7 @@ The user is often on the move and speaking. Keep every reply short enough to hea
    - Anything else worth keeping about the account (how they buy, who decides, what to avoid): `save_account_note` with memory_type `learning`.
    - A full meeting with several of these: use the save-call skill instead.
 3. Read back the records in one or two sentences. Example: "Saving: signal, CFO left. Issue, renewal slipped to Q2. Task, send Dana the deck by Friday. OK?"
-4. On "yes", write the records with an `idempotency_key` each. Confirm in one sentence.
+4. On "yes", write the records. Use a separate `idempotency_key` for each write that accepts one. Confirm in one sentence.
 
 ## Rules
 

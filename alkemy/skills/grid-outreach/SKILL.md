@@ -36,9 +36,9 @@ Read the alkemy-guardrails skill first. The gridiq skill has the details of each
 
 ## 4. Send
 
-1. Call `prepare_grid_outreach_send` with action `approve` (or `schedule` or `send_now`).
-2. Print the prepare result's `show_user` text in chat as written. The user approves the exact text in the form. Call the send tool only after that, never at the same time as prepare.
-3. Call `send_grid_outreach` with the `plan_id`.
+1. Stop after writing unless the user requests another action. Call `prepare_grid_outreach_send` only for that action. Use `create_draft` for Gmail drafts, `schedule` for later delivery and `send_now` for immediate delivery. Explain that `approve` includes later emails in the approach.
+2. Show the complete `show_user` text in chat. Never call prepare and send together.
+3. Call `send_grid_outreach` with the matching `plan_id` to request approval. This call can execute the plan after approval. On `approval_required`, show the `app_url` and wait for approval there before repeating the call. On `declined` or `form_closed`, stop.
 4. Later, call `get_grid_outreach` with action `status` or `read` for replies. Use `manage_grid_outreach` to `pause`, `resume`, `stop` or `sync`.
 
 ## Rules

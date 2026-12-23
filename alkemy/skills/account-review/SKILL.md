@@ -7,13 +7,13 @@ argument-hint: "[optional: an account or a time window]"
 
 # Account review
 
-Show the user what changed and what needs action, across all their accounts.
+Show what changed and what needs action for the accounts the user requested.
 
 ## Steps
 
-1. List the accounts. Call `search_key_accounts` with no query. If the user named an account, use only that one.
+1. Call `search_key_accounts`. For a named account, pass its name as `query`. Ask which account to use if several match. Omit the query for a review of all accounts.
 2. For each account, call `list_signals` with `since` set to the date 7 days ago (YYYY-MM-DD), unless the user gave another window.
-3. Call `list_action_items` with no account and status `open`, to get open items across all accounts.
+3. Call `list_action_items` with status `open`. Pass `account` for a single account. Omit it only for a review of all accounts.
 4. For each account with new signals, call `list_burning_issues`.
 
 ## Output

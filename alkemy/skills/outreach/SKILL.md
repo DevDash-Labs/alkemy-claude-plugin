@@ -1,13 +1,13 @@
 ---
 name: outreach
-description: Send LinkedIn messages, connection requests, InMails or emails from the user's own accounts through alkemy. Use when the user asks to message, email, connect with or reach out to people.
+description: Use when the user asks to send a LinkedIn message, connection request, InMail or email through alkemy.
 ---
 
-A send always takes two steps, and the user approves the exact text in between.
+Follow the alkemy-guardrails skill. A request for a draft does not authorize a send.
 
 1. Prepare. Call `prepare_linkedin_send` or `prepare_email_send` with each person and the exact text for that person. Nothing is sent. Print the result's `show_user` text in chat as written, plus anything skipped and why. The approval form shows only a line of each message, so the chat is where the user reads it.
-2. Send. Call `send_linkedin` or `send_email` with the `plan_id`.
-   - If the result is `form_closed`, the form closed without an answer and nothing was sent. Call the send tool again with the same `plan_id` to show the form again.
+2. Call `send_linkedin` or `send_email` with the matching `plan_id`. The tool requests approval and can send once the user approves.
+   - On `declined` or `form_closed`, stop. If the user asks to try again after a decline, prepare a new plan for approval.
    - If the result is `approval_required`, nothing was sent. Give the user the `app_url`. They approve the exact text there. Then call the send tool again with the same `plan_id`.
    - If the result is `already_sent`, this plan ran before. Do not run it again. Read `plan_status` and each person's result: a plan can have sent to everyone, to some, or to no one. Tell the user exactly that.
 
