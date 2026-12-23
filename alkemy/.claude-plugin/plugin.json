@@ -1,13 +1,16 @@
 {
   "name": "alkemy",
   "displayName": "alkemy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your Key Accounts, network, GridIQ grids and outreach from alkemy, in Claude. Read briefs, calls and grids, save calls, and send LinkedIn messages and emails that you approve first.",
   "author": {
     "name": "DevDash Labs",
     "url": "https://alkemyos.com"
   },
   "homepage": "https://alkemyos.com",
+  "repository": "https://github.com/DevDash-Labs/alkemy-claude-plugin",
+  "documentationUrl": "https://alkemyos.com/docs/mcp-connector",
+  "supportUrl": "https://alkemyos.com/docs/what-to-expect",
   "license": "LicenseRef-Proprietary",
   "keywords": [
     "accounts",

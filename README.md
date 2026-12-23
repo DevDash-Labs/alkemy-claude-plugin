@@ -15,6 +15,16 @@ In Claude Code:
 
 Then connect alkemy and sign in with your alkemy account. See [alkemy/README.md](alkemy/README.md) for what the plugin can do.
 
+## Use the skills with other tools
+
+Copy the folders in [alkemy/skills](alkemy/skills) to one of the locations below. Add the [alkemy connector](https://alkemyos.com/docs/mcp-connector) in that tool.
+
+| Tool | Project folder | Personal folder |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills) | `.agents/skills/` | `~/.agents/skills/` |
+| [Cursor](https://cursor.com/docs/skills) | `.agents/skills/` or `.cursor/skills/` | `~/.agents/skills/` |
+| [VS Code (GitHub Copilot)](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `.github/skills/` or `.agents/skills/` | `~/.copilot/skills/` |
+
 ## Support
 
 - Help: founders@alkemyos.com

@@ -24,11 +24,11 @@ argument-hint: "[company or person]"
 7. If the user wants to send it on LinkedIn:
    - Call `get_linkedin_status` first. If LinkedIn is not connected, call `get_connect_link` with channel `linkedin` and give the user the link.
    - Call `prepare_linkedin_send` with `action` `message` for a 1st-degree connection, `request` for a connection request, or `inmail` for someone outside the network. Put the exact text in each recipient's `text`.
-   - Then follow the outreach skill: show the full text, and send with the `plan_id` only after the user approves it.
+   - Show the complete `show_user` text. Call `send_linkedin` with this `plan_id` to request approval. Follow the outreach skill for the result.
 
 ## Rules
 
-- Never send without the approval form.
+- The user must approve the plan in the form or on the alkemy approval page.
 - Say when a path rests on old data, such as a job that ended years ago.
-- When the user says who they know, or who knows whom, save it with `record_relationship_claim` (`knows`, `third_party` or `intro_willingness`). Knowing someone is not an offer to introduce them: save an offer only when the user says it. `list_relationship_claims` and `retract_relationship_claim` read and withdraw the user's own claims.
+- Use `record_relationship_claim` only when the user asks to save a relationship. Choose `knows`, `third_party` or `intro_willingness`. Never infer an offer to introduce someone. `list_relationship_claims` and `retract_relationship_claim` read and withdraw the user's own claims.
 - If the user asks to refresh profiles, use `enrich_connections`.
