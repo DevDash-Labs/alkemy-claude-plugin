@@ -34,10 +34,20 @@ Read the alkemy-guardrails skill first. The gridiq skill has the details of each
 3. Call `get_grid_outreach` with action `review`. Show the user some emails in full.
 4. Apply changes with `write_grid_outreach`: `edit` for one person, `rewrite` with a `note` for many, `skip` for people to leave out, `mark_ready` when the user says they are fine.
 
-## 4. Send
+## 4. Files and images (only when the user asks)
+
+1. To add a file the user gave, call `upload_project_file`. The file is a JPEG, PNG, GIF, WebP or PDF of at most 5 MB.
+   - For a public https link the user gave, pass it as `image_url`.
+   - Otherwise, give the user the returned `app_url` or `upload_url`. In a terminal, run `upload_command` only for a file the user named.
+2. Name the returned file id in `write_grid_outreach` action `approach`. Use `emails[].attach` for an attached file, or `emails[].image` for an image inside the email.
+3. A file on email 1 to a new person can send the email to spam. Say so, and offer to put the file on a follow-up instead.
+4. Call `preview_grid_outreach` for one row. It shows the email as Gmail shows it, with its files and warnings. Show it to the user before any test or send.
+5. A test goes only to the user's own inbox, through `manage_grid_outreach` action `test`. It asks the user first.
+
+## 5. Send
 
 1. Stop after writing unless the user requests another action. Call `prepare_grid_outreach_send` only for that action. Use `create_draft` for Gmail drafts, `schedule` for later delivery and `send_now` for immediate delivery. Explain that `approve` includes later emails in the approach.
-2. Show the complete `show_user` text in chat. Never call prepare and send together.
+2. When the prepare result has an `app_url`, the message is too long for the chat form. Give the user the link: the approval page shows every step in full. Otherwise, show the complete `show_user` text in chat. Never call prepare and send together.
 3. Call `send_grid_outreach` with the matching `plan_id` to request approval. This call can execute the plan after approval. On `approval_required`, show the `app_url` and wait for approval there before repeating the call. On `declined` or `form_closed`, stop.
 4. Later, call `get_grid_outreach` with action `status` or `read` for replies. Use `manage_grid_outreach` to `pause`, `resume`, `stop` or `sync`.
 
