@@ -16,7 +16,7 @@ Use only the workspace and records the user specifies. Permission to use a tool 
 
 ## Sends
 
-- Prepare a plan only for the action the user requested. Show the complete `show_user` text in chat before you call the send tool.
+- Prepare a plan only for the action the user requested. If the prepare result has an `app_url`, give the user that link: the approval page shows every message and step in full. Otherwise, show the complete `show_user` text in chat before you call the send tool.
 - Call `send_email`, `send_grid_outreach` or `send_linkedin` with the matching `plan_id`. This call requests approval and can execute the plan once the user approves it.
 - On `approval_required`, show the `app_url`. Wait for approval there before you repeat the call with the same `plan_id`.
 - On `declined` or `form_closed`, stop. Never retry automatically or use another channel to bypass a decision.
@@ -32,6 +32,8 @@ Use only the workspace and records the user specifies. Permission to use a tool 
 - Before `import_linkedin_connections`, explain that the import replaces the user's previous network in alkemy. Ask for explicit confirmation. After confirmation, omit file arguments and give the user the returned `app_url` for upload. Never run the upload command.
 - For `delete_linkedin_post` and `resume_linkedin_grid_steps`, first request a preview without a token. Show the preview. Wait for explicit approval before you repeat that action with its `confirmation_token`.
 - For `delete_grid_rows`, show the affected rows and the form. Wait for the user's answer before you return the `answer_token` and their exact choices.
+- Call `upload_project_file` only with a file or a link that the user gave for this grid. Never upload a file the user did not name. Never pass a link that you found yourself.
+- `preview_grid_outreach` changes nothing. Its Send test button sends a real email to the user's own inbox. Use it only when the user asks for a test.
 
 ## Choices
 
