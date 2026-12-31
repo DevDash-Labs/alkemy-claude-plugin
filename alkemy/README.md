@@ -19,7 +19,7 @@ You need an alkemy account with access to a workspace. In Claude Code, run these
 
 ```
 /plugin marketplace add DevDash-Labs/alkemy-claude-plugin
-/plugin install alkemy@alkemy
+/plugin install alkemyos@alkemyos
 ```
 
 Open `/mcp` in Claude Code or **Connectors** in Claude. Select alkemy and sign in. Choose a workspace and grant only the permissions you need. You can read records without granting permission to write or send.

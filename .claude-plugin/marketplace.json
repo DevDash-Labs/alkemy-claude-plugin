@@ -1,5 +1,5 @@
 {
-  "name": "alkemy",
+  "name": "alkemyos",
   "owner": {
     "name": "DevDash Labs",
     "url": "https://alkemyos.com"
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "alkemy",
+      "name": "alkemyos",
       "source": "./alkemy",
       "description": "Brief accounts, save calls, find warm intros and run researched outreach from Claude, with alkemy as the system of record.",
       "category": "sales"
