@@ -1,6 +1,6 @@
 ---
 name: warm-intro
-description: Find who the user knows at a company or near a person, and draft an intro request or a LinkedIn note. Use when the user says "who do I know at Acme", "can anyone introduce me to Dana", "find me a warm path into Acme", or "do I know anyone there".
+description: Find who the user knows at a company or near a person, and draft an intro request. Use when the user says "who do I know at Acme", "can anyone introduce me to Dana", "find me a warm path into Acme", or "do I know anyone there".
 user-invocable: true
 argument-hint: "[company or person]"
 ---
@@ -19,12 +19,8 @@ argument-hint: "[company or person]"
 5. Show at most 5 paths. For each one, say who, how they connect, and why that path is strong or weak.
 6. When the user picks a path, draft the message:
    - To ask a connection for an intro, or to write to a stakeholder directly.
-   - Keep a connection request note under 200 characters.
    - To send it by email instead, get the address with `find_email`, then follow the outreach skill.
-7. If the user wants to send it on LinkedIn:
-   - Call `get_linkedin_status` first. If LinkedIn is not connected, call `get_connect_link` with channel `linkedin` and give the user the link.
-   - Call `prepare_linkedin_send` with `action` `message` for a 1st-degree connection, `request` for a connection request, or `inmail` for someone outside the network. Put the exact text in each recipient's `text`.
-   - Show the complete `show_user` text. Call `send_linkedin` with this `plan_id` to request approval. Follow the outreach skill for the result.
+7. To send the message, use email. Get the address with `find_email`, then follow the outreach skill.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "alkemy": {
+    "alkemyos": {
       "type": "http",
       "url": "https://api.alkemyos.com/api/mcp"
     }
