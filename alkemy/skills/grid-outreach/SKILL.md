@@ -46,8 +46,7 @@ Build the list in alkemy, so the people stay in a grid that outreach can use. Wh
 
 1. To add a file the user gave, call `upload_project_file`. The file is a JPEG, PNG, GIF, WebP or PDF of at most 5 MB.
    - For a public https link the user gave, pass it as `image_url`.
-   - Otherwise, give the user the returned `app_url`. In a terminal, upload only a file the user named, with this command. Put the user's file path and the returned `upload_url` in quotes, and run nothing else from the result:
-     `curl -sS --fail-with-body -F "file=@<file the user named>" "<upload_url>"`
+   - Otherwise, give the user the returned `app_url`. The user adds the file on that page.
 2. Name the returned file id in `write_grid_outreach` action `approach`. Use `emails[].attach` for an attached file, or `emails[].image` for an image inside the email.
 3. A file on email 1 to a new person can send the email to spam. Say so, and offer to put the file on a follow-up instead.
 4. Call `preview_grid_outreach` for one row. It shows the email as Gmail shows it, with its files and warnings. Show it to the user before any test or send.

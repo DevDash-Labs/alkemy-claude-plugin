@@ -13,16 +13,9 @@ DevDash Labs operates [alkemy](https://alkemyos.com) for sales teams. This plugi
 - Build a researched grid of companies or people, and run email outreach to them.
 - Speak quick notes after a meeting, and alkemy files them as signals, issues and tasks.
 
-## Install and connect
+## Connect
 
-You need an alkemy account with access to a workspace. In Claude Code, run these commands.
-
-```
-/plugin marketplace add DevDash-Labs/alkemy-claude-plugin
-/plugin install alkemyos@alkemyos
-```
-
-Open `/mcp` in Claude Code or **Connectors** in Claude. Select alkemy and sign in. Choose a workspace and grant only the permissions you need. You can read records without granting permission to write or send.
+You need an alkemy account with access to a workspace. Add alkemyos from the Claude plugin directory. Open **Connectors** in Claude, select alkemy and sign in. Choose a workspace and grant only the permissions you need. You can read records without granting permission to write or send.
 
 ## Try these requests
 
@@ -54,7 +47,7 @@ alkemy shows business contact details (name, employer, role, work email) of peop
 
 ## Data and permissions
 
-The skills use one [alkemy connector](https://alkemyos.com/docs/mcp-connector) at `https://api.alkemyos.com/api/mcp`. They run no local hooks. They do not call other services directly.
+The skills use one [alkemy connector](https://alkemyos.com/docs/mcp-connector) at `https://api.alkemyos.com/api/mcp`. They do not call other services directly.
 
 - Claude sends the connector the inputs for the task you request. Results can include names, email addresses, call notes, messages and research.
 - When you save a call, alkemy stores the text and related records in your workspace. Workspace permissions control who can read them.
@@ -65,7 +58,7 @@ alkemy generally keeps workspace content while your account remains active. It d
 
 ## Usage and billing
 
-Ask "how many credits do I have left?" or run `/alkemy:usage` to see your balance and what you spent. If your workspace cannot pay for a step, alkemy says so before the step starts, with a link to billing. Plans and prices: https://alkemyos.com/pricing
+Ask "how many credits do I have left?" to see your balance and what you spent. If your workspace cannot pay for a step, alkemy says so before the step starts, with a link to billing. Plans and prices: https://alkemyos.com/pricing
 
 ## Safety
 
@@ -76,7 +69,7 @@ The skills ask for confirmation before replacing your imported network or deleti
 ## Troubleshooting
 
 - If sign-in expires, start again from Claude. Use the account that belongs to your workspace.
-- If a tool is missing, check **Settings → Connectors** in alkemy. Reconnect to change permissions.
+- If a tool is missing, check the **Connectors** page in alkemy. Reconnect to change permissions.
 - If the approval form does not appear, use the approval link from alkemy. Check the plan status before you retry.
 
 ## Support

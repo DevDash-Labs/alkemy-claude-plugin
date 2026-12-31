@@ -11,7 +11,7 @@ Give the user one page they can read in two minutes before the meeting.
 
 ## Steps
 
-1. Find the account. Call `search_key_accounts` with the company name from "$ARGUMENTS". If several accounts match, ask the user which one. If none match, say so and offer `create_key_account`.
+1. Find the account. Call `search_key_accounts` with the company name the user gave. If several accounts match, ask the user which one. If none match, say so and offer `create_key_account`.
 2. Read the brief. Call `get_brief` with the account.
 3. Read what is open. Call `list_burning_issues` and `list_action_items` (status `open`) for the account.
 4. Read what changed. Call `list_signals` for the account, newest first, for the last 30 days.
