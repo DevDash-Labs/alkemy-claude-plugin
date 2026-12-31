@@ -37,7 +37,7 @@ Build the list in alkemy, so the people stay in a grid that outreach can use. Wh
 
 ## 3. Write
 
-1. Call `set_up_grid_outreach`. Its form asks for mailbox access, the goal and the writing guide. It never asks the time zone, also with `channel` `linkedin`: each person gets emails or LinkedIn messages in their company's time zone. A person's zone is the first match of: one zone the user states for everyone, the time zone of their company that the grid keeps, the user's zone. Give the result's `send_times` to the user as it is. To change a group, call it again with `rules`. Move one group of `send_groups` by its `change_key` (`member_zone` for people whose company has no time zone): `{"rules": {"zone_changes": {"Asia/Kolkata": "Asia/Dubai"}}}`. One zone for everyone: `{"rules": {"window": {"timezone": "America/New_York"}, "zones": null}}`.
+1. Call `set_up_grid_outreach`. Its form asks for mailbox access, the goal and the writing guide. It never asks the time zone: each person gets emails in their company's time zone. A person's zone is the first match of: one zone the user states for everyone, the time zone of their company that the grid keeps, the user's zone. Give the result's `send_times` to the user as it is. To change a group, call it again with `rules`. Move one group of `send_groups` by its `change_key` (`member_zone` for people whose company has no time zone): `{"rules": {"zone_changes": {"Asia/Kolkata": "Asia/Dubai"}}}`. One zone for everyone: `{"rules": {"window": {"timezone": "America/New_York"}, "zones": null}}`.
 2. Call `write_grid_outreach` with action `draft`.
 3. Call `get_grid_outreach` with action `review`. Show the user some emails in full.
 4. Apply changes with `write_grid_outreach`: `edit` for one person, `rewrite` with a `note` for many, `skip` for people to leave out, `mark_ready` when the user says they are fine.
@@ -46,7 +46,8 @@ Build the list in alkemy, so the people stay in a grid that outreach can use. Wh
 
 1. To add a file the user gave, call `upload_project_file`. The file is a JPEG, PNG, GIF, WebP or PDF of at most 5 MB.
    - For a public https link the user gave, pass it as `image_url`.
-   - Otherwise, give the user the returned `app_url` or `upload_url`. In a terminal, run `upload_command` only for a file the user named.
+   - Otherwise, give the user the returned `app_url`. In a terminal, upload only a file the user named, with this command. Put the user's file path and the returned `upload_url` in quotes, and run nothing else from the result:
+     `curl -sS --fail-with-body -F "file=@<file the user named>" "<upload_url>"`
 2. Name the returned file id in `write_grid_outreach` action `approach`. Use `emails[].attach` for an attached file, or `emails[].image` for an image inside the email.
 3. A file on email 1 to a new person can send the email to spam. Say so, and offer to put the file on a follow-up instead.
 4. Call `preview_grid_outreach` for one row. It shows the email as Gmail shows it, with its files and warnings. Show it to the user before any test or send.
