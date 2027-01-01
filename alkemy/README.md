@@ -1,6 +1,6 @@
 # alkemy for Claude
 
-DevDash Labs operates [alkemy](https://alkemyos.com) for sales teams. This plugin connects Claude to your Key Accounts, professional network, GridIQ research grids and outreach.
+DevDash Labs operates alkemy for sales teams. This plugin connects Claude to your Key Accounts, professional network, GridIQ research grids and outreach.
 
 ## What you can do
 
@@ -15,7 +15,7 @@ DevDash Labs operates [alkemy](https://alkemyos.com) for sales teams. This plugi
 
 ## Connect
 
-You need an alkemy account with access to a workspace. Add alkemyos from the Claude plugin directory. Open **Connectors** in Claude, select alkemy and sign in. Choose a workspace and grant only the permissions you need. You can read records without granting permission to write or send.
+You need an alkemy account with access to a workspace. Sign in to alkemy and choose your workspace. You can use the plugin to read records only. To write records or send email, you need more access.
 
 ## Try these requests
 
@@ -25,7 +25,7 @@ You need an alkemy account with access to a workspace. Add alkemyos from the Cla
 
 ## What the tools can do in your name
 
-You approve every send, and the skills ask before each change below. The connector's tools can:
+You approve every send. Some changes happen as part of the work you ask for. The skills ask you first before they delete rows or calls, merge people or replace your imported network. The connector's tools can:
 
 - **Send email** from your connected Gmail or Outlook mailbox: single emails, and grid outreach with its follow-up emails. Nothing is sent until you approve the exact text.
 - **Create and change records** in your workspace: saved calls, people, signals, burning issues, action items, notes and Key Accounts.
@@ -45,36 +45,34 @@ alkemy shows business contact details (name, employer, role, work email) of peop
 - **Removal.** Any person can email privacy@alkemyos.com to see, correct or remove their details, or to stop all contact. alkemy then removes them and adds them to the opt-out list.
 - **Opt-out.** When a person replies to ask to stop, or says they are not interested, alkemy adds them to the workspace's opt-out list and skips them in every later email and message, in every grid.
 
-## Data and permissions
+## How data is handled
 
-The skills use one [alkemy connector](https://alkemyos.com/docs/mcp-connector) at `https://api.alkemyos.com/api/mcp`. They do not call other services directly.
+The skills use one alkemy connector. They do not call other services directly.
 
 - Claude sends the connector the inputs for the task you request. Results can include names, email addresses, call notes, messages and research.
-- When you save a call, alkemy stores the text and related records in your workspace. Workspace permissions control who can read them.
+- When you save a call, alkemy stores the text and related records in your workspace. Your workspace controls who can read them.
 - Research and drafting can send relevant inputs to search, enrichment and AI providers, including Anthropic, OpenAI and Google.
 - For email outreach, alkemy sends through your Gmail or Outlook mailbox, connected directly or through Unipile. These services receive the recipient and message details. alkemy stores message content and delivery results.
 
-alkemy generally keeps workspace content while your account remains active. It deletes or de-identifies that content within 90 days after account closure or subscription end. See the [privacy policy](https://alkemyos.com/docs/privacy-policy) for exceptions, other retention periods, service providers and deletion requests.
+alkemy generally keeps workspace content while your account remains active. It deletes or de-identifies that content within 90 days after account closure or subscription end. See the alkemy privacy policy for exceptions, other retention periods, service providers and deletion requests.
 
 ## Usage and billing
 
-Ask "how many credits do I have left?" to see your balance and what you spent. If your workspace cannot pay for a step, alkemy says so before the step starts, with a link to billing. Plans and prices: https://alkemyos.com/pricing
+Ask "how many credits do I have left?" to see your balance and what you spent. If your workspace cannot pay for a step, alkemy says so before the step starts, with a link to billing. See alkemy for plans and prices.
 
 ## Safety
 
 Review each message in full before you approve it in Claude or on the alkemy approval page. Each plan runs once. A grid plan can include follow-up emails. Your daily limits also apply to grids.
 
-The skills ask for confirmation before replacing your imported network or deleting rows or calls. These instructions do not force a separate Claude Code prompt. To import LinkedIn connections, upload your export in alkemy. This replaces the previous import.
+The skills ask for confirmation before replacing your imported network or deleting rows or calls. Review each change before you approve it. To import LinkedIn connections, upload your export in alkemy. This replaces the previous import.
 
 ## Troubleshooting
 
 - If sign-in expires, start again from Claude. Use the account that belongs to your workspace.
-- If a tool is missing, check the **Connectors** page in alkemy. Reconnect to change permissions.
+- If a tool is missing, check that your workspace allows that action.
 - If the approval form does not appear, use the approval link from alkemy. Check the plan status before you retry.
 
 ## Support
 
 - Help: founders@alkemyos.com
 - Privacy questions: privacy@alkemyos.com
-- Privacy policy: https://alkemyos.com/docs/privacy-policy
-- Terms: https://alkemyos.com/docs/terms

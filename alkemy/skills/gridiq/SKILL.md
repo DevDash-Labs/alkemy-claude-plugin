@@ -47,7 +47,7 @@ Grid memory (read it first):
 
 Reading a grid:
 
-1. Ask for the grid's link if you do not have it. The id is the part after `/gridiq/`.
+1. Ask for the grid's link if you do not have it. The grid id comes after the gridiq part of the link.
 2. Call `get_grid` for the memory, the name and the columns.
 3. For a question about every row, call `query_grid` with `profile` first. Then use `count`, `filter`, `group`, `search` or `ranges`.
 4. Use `read_grid_rows` only to look at a few rows. Continue with `next_offset`.
