@@ -13,7 +13,7 @@ When the user's request already says what to do, do each step. Do not ask the us
 
 Read the alkemy-guardrails skill first. The gridiq skill has the details of each grid tool and its forms.
 
-Read the grid's memory first (gridiq skill, "Grid memory"). Outreach choices, such as send times or the writing guide, go in the outreach settings, never in the grid instructions.
+Read the grid's memory first (gridiq skill, "Grid memory"). Keep outreach choices, such as send times or the writing guide, with the outreach plan. Never put them in the grid instructions.
 
 ## 1. Build the grid
 
